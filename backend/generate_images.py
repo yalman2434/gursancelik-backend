@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 AI Image Generator for Product Categories
-Generates professional images for each category using OpenAI gpt-image-1
+Uses emergentintegrations library with Emergent LLM key
 """
 
 import os
@@ -10,6 +10,7 @@ import base64
 import httpx
 from pathlib import Path
 from dotenv import load_dotenv
+from motor.motor_asyncio import AsyncIOMotorClient
 
 # Load environment
 ROOT_DIR = Path(__file__).parent
@@ -21,9 +22,11 @@ STATIC_DIR = ROOT_DIR / "static" / "images"
 STATIC_DIR.mkdir(parents=True, exist_ok=True)
 
 # MongoDB
-from motor.motor_asyncio import AsyncIOMotorClient
 mongo_url = os.environ['MONGO_URL']
 db_name = os.environ['DB_NAME']
+
+# Import emergent integrations
+from emergentintegrations.llm.openai import generate_image
 
 # Category prompts for image generation
 CATEGORY_PROMPTS = {
@@ -53,51 +56,42 @@ CATEGORY_PROMPTS = {
     }
 }
 
-async def generate_image_openai(prompt: str, filename: str) -> str:
-    """Generate image using OpenAI API directly"""
+async def generate_category_image(prompt: str, filename: str) -> str:
+    """Generate image using emergent integrations"""
     try:
         print(f"Generating image: {filename}")
         
-        async with httpx.AsyncClient(timeout=120.0) as client:
-            response = await client.post(
-                "https://api.openai.com/v1/images/generations",
-                headers={
-                    "Authorization": f"Bearer {EMERGENT_KEY}",
-                    "Content-Type": "application/json"
-                },
-                json={
-                    "model": "gpt-image-1",
-                    "prompt": prompt,
-                    "n": 1,
-                    "size": "1024x1024",
-                    "quality": "medium"
-                }
-            )
-            
-            if response.status_code != 200:
-                print(f"API Error: {response.status_code} - {response.text[:200]}")
-                return None
-            
-            data = response.json()
-            image_data = data['data'][0]
-            
-            # Save image
+        # Use emergent integrations generate_image function
+        result = await generate_image(
+            api_key=EMERGENT_KEY,
+            prompt=prompt,
+            size="1024x1024",
+            quality="medium"
+        )
+        
+        if result and hasattr(result, 'data') and len(result.data) > 0:
+            image_data = result.data[0]
             filepath = STATIC_DIR / filename
             
-            if 'b64_json' in image_data:
-                image_bytes = base64.b64decode(image_data['b64_json'])
+            if hasattr(image_data, 'b64_json') and image_data.b64_json:
+                image_bytes = base64.b64decode(image_data.b64_json)
                 with open(filepath, 'wb') as f:
                     f.write(image_bytes)
-            elif 'url' in image_data:
-                img_response = await client.get(image_data['url'])
-                with open(filepath, 'wb') as f:
-                    f.write(img_response.content)
-            
-            print(f"✓ Saved: {filepath}")
-            return f"/static/images/{filename}"
+                print(f"✓ Saved (base64): {filepath}")
+                return f"/static/images/{filename}"
+            elif hasattr(image_data, 'url') and image_data.url:
+                async with httpx.AsyncClient(timeout=60.0) as client:
+                    img_response = await client.get(image_data.url)
+                    with open(filepath, 'wb') as f:
+                        f.write(img_response.content)
+                print(f"✓ Saved (url): {filepath}")
+                return f"/static/images/{filename}"
+        
+        print(f"✗ No image data returned for {filename}")
+        return None
             
     except Exception as e:
-        print(f"✗ Error generating {filename}: {e}")
+        print(f"✗ Error generating {filename}: {type(e).__name__}: {e}")
         return None
 
 async def update_products_with_images():
@@ -133,10 +127,10 @@ async def update_products_with_images():
             generated_images = []
             for i in range(count):
                 filename = f"{cat_slug}_{i+1}.png"
-                image_path = await generate_image_openai(prompt, filename)
+                image_path = await generate_category_image(prompt, filename)
                 if image_path:
                     generated_images.append(image_path)
-                await asyncio.sleep(2)  # Rate limiting
+                await asyncio.sleep(3)  # Rate limiting
             
             if not generated_images:
                 print(f"No images generated for {cat_name}")
