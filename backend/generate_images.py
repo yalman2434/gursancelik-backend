@@ -7,9 +7,8 @@ Generates professional images for each category using OpenAI gpt-image-1
 import os
 import asyncio
 import base64
+import httpx
 from pathlib import Path
-from openai import OpenAI
-from motor.motor_asyncio import AsyncIOMotorClient
 from dotenv import load_dotenv
 
 # Load environment
@@ -22,14 +21,9 @@ STATIC_DIR = ROOT_DIR / "static" / "images"
 STATIC_DIR.mkdir(parents=True, exist_ok=True)
 
 # MongoDB
+from motor.motor_asyncio import AsyncIOMotorClient
 mongo_url = os.environ['MONGO_URL']
 db_name = os.environ['DB_NAME']
-
-# OpenAI Client with Emergent key
-client = OpenAI(
-    api_key=EMERGENT_KEY,
-    base_url="https://api.emergentagi.com/v1"
-)
 
 # Category prompts for image generation
 CATEGORY_PROMPTS = {
@@ -59,41 +53,49 @@ CATEGORY_PROMPTS = {
     }
 }
 
-async def generate_image(prompt: str, filename: str) -> str:
-    """Generate image using OpenAI gpt-image-1"""
+async def generate_image_openai(prompt: str, filename: str) -> str:
+    """Generate image using OpenAI API directly"""
     try:
         print(f"Generating image: {filename}")
         
-        response = client.images.generate(
-            model="gpt-image-1",
-            prompt=prompt,
-            n=1,
-            size="1024x1024",
-            quality="medium"
-        )
-        
-        # Get image data
-        image_data = response.data[0]
-        
-        # Save image
-        filepath = STATIC_DIR / filename
-        
-        if hasattr(image_data, 'b64_json') and image_data.b64_json:
-            # Base64 encoded image
-            image_bytes = base64.b64decode(image_data.b64_json)
-            with open(filepath, 'wb') as f:
-                f.write(image_bytes)
-        elif hasattr(image_data, 'url') and image_data.url:
-            # URL - download it
-            import httpx
-            async with httpx.AsyncClient() as http_client:
-                response = await http_client.get(image_data.url)
+        async with httpx.AsyncClient(timeout=120.0) as client:
+            response = await client.post(
+                "https://api.openai.com/v1/images/generations",
+                headers={
+                    "Authorization": f"Bearer {EMERGENT_KEY}",
+                    "Content-Type": "application/json"
+                },
+                json={
+                    "model": "gpt-image-1",
+                    "prompt": prompt,
+                    "n": 1,
+                    "size": "1024x1024",
+                    "quality": "medium"
+                }
+            )
+            
+            if response.status_code != 200:
+                print(f"API Error: {response.status_code} - {response.text[:200]}")
+                return None
+            
+            data = response.json()
+            image_data = data['data'][0]
+            
+            # Save image
+            filepath = STATIC_DIR / filename
+            
+            if 'b64_json' in image_data:
+                image_bytes = base64.b64decode(image_data['b64_json'])
                 with open(filepath, 'wb') as f:
-                    f.write(response.content)
-        
-        print(f"✓ Saved: {filepath}")
-        return f"/static/images/{filename}"
-        
+                    f.write(image_bytes)
+            elif 'url' in image_data:
+                img_response = await client.get(image_data['url'])
+                with open(filepath, 'wb') as f:
+                    f.write(img_response.content)
+            
+            print(f"✓ Saved: {filepath}")
+            return f"/static/images/{filename}"
+            
     except Exception as e:
         print(f"✗ Error generating {filename}: {e}")
         return None
@@ -131,9 +133,10 @@ async def update_products_with_images():
             generated_images = []
             for i in range(count):
                 filename = f"{cat_slug}_{i+1}.png"
-                image_path = await generate_image(prompt, filename)
+                image_path = await generate_image_openai(prompt, filename)
                 if image_path:
                     generated_images.append(image_path)
+                await asyncio.sleep(2)  # Rate limiting
             
             if not generated_images:
                 print(f"No images generated for {cat_name}")
@@ -144,9 +147,7 @@ async def update_products_with_images():
             print(f"Updating {len(products)} products...")
             
             for idx, product in enumerate(products):
-                # Assign image in round-robin fashion
                 image_path = generated_images[idx % len(generated_images)]
-                
                 await db.products.update_one(
                     {"id": product['id']},
                     {"$set": {"local_image": image_path}}
@@ -157,7 +158,6 @@ async def update_products_with_images():
         print(f"\n{'='*50}")
         print("Image generation complete!")
         
-        # Final count
         total_with_images = await db.products.count_documents({"local_image": {"$ne": None}})
         print(f"Total products with images: {total_with_images}")
         
