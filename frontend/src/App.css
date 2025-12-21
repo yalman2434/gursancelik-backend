@@ -2,12 +2,11 @@
   min-height: 100vh;
 }
 
-/* Hide Made with Emergent badge */
-a[href*="emergent.sh"],
-a[href*="app.emergent.sh"],
-[class*="emergent"],
-img[src*="emergent"],
-div[style*="emergent"] {
+/* Hide Made with Emergent badge - more specific selectors */
+a[href*="emergent.sh"][href*="utm_source=emergent-badge"],
+a[href="https://app.emergent.sh/?utm_source=emergent-badge"],
+[class*="emergent-badge"],
+div[style*="emergent-badge"] {
   display: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
