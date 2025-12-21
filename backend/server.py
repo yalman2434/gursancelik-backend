@@ -36,7 +36,8 @@ api_router = APIRouter(prefix="/api")
 STATIC_DIR = ROOT_DIR / "static"
 STATIC_DIR.mkdir(exist_ok=True)
 (STATIC_DIR / "images").mkdir(exist_ok=True)
-app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+# Mount static files under /api/static for Kubernetes ingress compatibility
+app.mount("/api/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 # Security
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
