@@ -448,7 +448,7 @@ const ProductCard = ({ product }) => {
       className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group"
       data-testid={`product-${product.slug}`}
     >
-      <div className="aspect-square bg-gradient-to-b from-slate-50 to-slate-100 relative overflow-hidden">
+      <div className="aspect-square bg-white relative overflow-hidden">
         <img
           src={imageUrl}
           alt={product.name}
