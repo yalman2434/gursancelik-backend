@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """
 AI Image Generator for Product Categories
-Uses emergentintegrations library with Emergent LLM key
+Uses emergentintegrations with Emergent LLM key
 """
 
 import os
 import asyncio
-import base64
-import httpx
 from pathlib import Path
 from dotenv import load_dotenv
 from motor.motor_asyncio import AsyncIOMotorClient
+from emergentintegrations.llm.openai.image_generation import OpenAIImageGeneration
 
 # Load environment
 ROOT_DIR = Path(__file__).parent
@@ -25,77 +24,65 @@ STATIC_DIR.mkdir(parents=True, exist_ok=True)
 mongo_url = os.environ['MONGO_URL']
 db_name = os.environ['DB_NAME']
 
-# Import emergent integrations
-from emergentintegrations.llm.openai import generate_image
-
 # Category prompts for image generation
 CATEGORY_PROMPTS = {
     "celik-dolap": {
-        "prompt": "Professional product photo of a modern steel cabinet locker, metallic gray color, industrial design, clean white background, studio lighting, high quality commercial photography, 4 door steel locker cabinet",
+        "prompt": "Professional product photo of a modern 4-door steel cabinet locker for factories, metallic gray color, industrial design, clean white background, studio lighting, high quality commercial photography",
         "count": 2
     },
     "soyunma-dolabi": {
-        "prompt": "Professional product photo of a modern changing room locker, steel gym locker with multiple compartments, metallic silver finish, clean white background, studio lighting, high quality commercial photography",
+        "prompt": "Professional product photo of a modern changing room locker with multiple compartments, steel gym locker, metallic silver finish, clean white background, studio lighting, high quality commercial photography",
         "count": 2
     },
     "demir-dolap": {
-        "prompt": "Professional product photo of an iron storage cabinet, heavy duty metal cabinet, industrial gray color, clean white background, studio lighting, high quality commercial photography",
+        "prompt": "Professional product photo of a heavy duty iron storage cabinet, industrial metal cabinet with doors, gray color, clean white background, studio lighting, high quality commercial photography",
         "count": 2
     },
     "dosya-dolabi": {
-        "prompt": "Professional product photo of a steel filing cabinet, office file cabinet with drawers, metallic finish, clean white background, studio lighting, high quality commercial photography",
+        "prompt": "Professional product photo of a steel filing cabinet with multiple drawers for office use, metallic finish, clean white background, studio lighting, high quality commercial photography",
         "count": 2
     },
     "malzeme-dolabi": {
-        "prompt": "Professional product photo of a steel material storage cabinet, industrial tool cabinet with shelves, gray metallic color, clean white background, studio lighting, high quality commercial photography",
+        "prompt": "Professional product photo of a steel material storage cabinet with shelves, industrial tool cabinet, gray metallic color, clean white background, studio lighting, high quality commercial photography",
         "count": 2
     },
     "celik-dolap-aksesuarlari": {
-        "prompt": "Professional product photo of steel cabinet accessories, locker shelves and hooks, metal cabinet parts, clean white background, studio lighting, high quality commercial photography",
+        "prompt": "Professional product photo of steel cabinet accessories including shelves hooks and hangers, metal locker parts, clean white background, studio lighting, high quality commercial photography",
         "count": 2
     }
 }
 
-async def generate_category_image(prompt: str, filename: str) -> str:
+async def generate_category_image(generator: OpenAIImageGeneration, prompt: str, filename: str) -> str:
     """Generate image using emergent integrations"""
     try:
-        print(f"Generating image: {filename}")
+        print(f"  Generating: {filename}")
         
-        # Use emergent integrations generate_image function
-        result = await generate_image(
-            api_key=EMERGENT_KEY,
+        images = await generator.generate_images(
             prompt=prompt,
-            size="1024x1024",
-            quality="medium"
+            model="gpt-image-1",
+            number_of_images=1,
+            quality="low"
         )
         
-        if result and hasattr(result, 'data') and len(result.data) > 0:
-            image_data = result.data[0]
+        if images and len(images) > 0:
             filepath = STATIC_DIR / filename
-            
-            if hasattr(image_data, 'b64_json') and image_data.b64_json:
-                image_bytes = base64.b64decode(image_data.b64_json)
-                with open(filepath, 'wb') as f:
-                    f.write(image_bytes)
-                print(f"✓ Saved (base64): {filepath}")
-                return f"/static/images/{filename}"
-            elif hasattr(image_data, 'url') and image_data.url:
-                async with httpx.AsyncClient(timeout=60.0) as client:
-                    img_response = await client.get(image_data.url)
-                    with open(filepath, 'wb') as f:
-                        f.write(img_response.content)
-                print(f"✓ Saved (url): {filepath}")
-                return f"/static/images/{filename}"
+            with open(filepath, 'wb') as f:
+                f.write(images[0])
+            print(f"  ✓ Saved: {filepath} ({len(images[0])} bytes)")
+            return f"/static/images/{filename}"
         
-        print(f"✗ No image data returned for {filename}")
+        print(f"  ✗ No image data returned for {filename}")
         return None
             
     except Exception as e:
-        print(f"✗ Error generating {filename}: {type(e).__name__}: {e}")
+        print(f"  ✗ Error: {type(e).__name__}: {e}")
         return None
 
 async def update_products_with_images():
     """Generate images and update products in database"""
+    
+    # Initialize generator
+    generator = OpenAIImageGeneration(api_key=EMERGENT_KEY)
     
     # Connect to MongoDB
     mongo_client = AsyncIOMotorClient(mongo_url)
@@ -104,7 +91,7 @@ async def update_products_with_images():
     try:
         # Get all categories
         categories = await db.categories.find({}, {"_id": 0}).to_list(100)
-        print(f"Found {len(categories)} categories")
+        print(f"Found {len(categories)} categories\n")
         
         for cat in categories:
             cat_slug = cat['slug']
@@ -119,21 +106,26 @@ async def update_products_with_images():
             prompt = config['prompt']
             count = config['count']
             
-            print(f"\n{'='*50}")
-            print(f"Category: {cat_name} ({cat_slug})")
+            print(f"{'='*50}")
+            print(f"Category: {cat_name}")
             print(f"Generating {count} images...")
             
             # Generate images for this category
             generated_images = []
             for i in range(count):
                 filename = f"{cat_slug}_{i+1}.png"
-                image_path = await generate_category_image(prompt, filename)
-                if image_path:
-                    generated_images.append(image_path)
-                await asyncio.sleep(3)  # Rate limiting
+                # Check if image already exists
+                if (STATIC_DIR / filename).exists():
+                    print(f"  → Already exists: {filename}")
+                    generated_images.append(f"/static/images/{filename}")
+                else:
+                    image_path = await generate_category_image(generator, prompt, filename)
+                    if image_path:
+                        generated_images.append(image_path)
+                    await asyncio.sleep(2)  # Rate limiting
             
             if not generated_images:
-                print(f"No images generated for {cat_name}")
+                print(f"No images for {cat_name}")
                 continue
             
             # Update products with these images (round-robin)
@@ -147,9 +139,9 @@ async def update_products_with_images():
                     {"$set": {"local_image": image_path}}
                 )
             
-            print(f"✓ Updated {len(products)} products in {cat_name}")
+            print(f"✓ Updated {len(products)} products\n")
         
-        print(f"\n{'='*50}")
+        print(f"{'='*50}")
         print("Image generation complete!")
         
         total_with_images = await db.products.count_documents({"local_image": {"$ne": None}})
