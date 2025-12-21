@@ -448,11 +448,11 @@ const ProductCard = ({ product }) => {
       className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group"
       data-testid={`product-${product.slug}`}
     >
-      <div className="aspect-square bg-gray-100 relative overflow-hidden">
+      <div className="aspect-square bg-slate-100 relative overflow-hidden">
         <img
           src={imageUrl}
           alt={product.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition"
+          className="w-full h-full object-contain group-hover:scale-105 transition p-2"
           onError={(e) => { e.target.src = '/placeholder.jpg'; }}
         />
         {product.category_name && (
