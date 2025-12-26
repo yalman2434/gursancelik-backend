@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gürsan Çelik - Çelik Kasa & Çelik Dolap</title>
+    <meta name="description" content="Türkiye'nin güvenilir çelik kasa ve çelik dolap tedarikçisi. Gökerler kalitesiyle üretilen çelik dolaplar.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-slate-900 text-white sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="flex items-center gap-2">
+                    <svg class="h-8 w-8 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                    <span class="text-xl font-bold">Gürsan Çelik</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-6">
+                    <a href="#anasayfa" class="text-gray-300 hover:text-amber-500 transition">Ana Sayfa</a>
+                    <a href="#kasalar" class="text-gray-300 hover:text-amber-500 transition">Çelik Kasalar</a>
+                    <a href="#dolaplar" class="text-gray-300 hover:text-amber-500 transition font-medium">Çelik Dolaplar</a>
+                    <a href="#iletisim" class="text-gray-300 hover:text-amber-500 transition">İletişim</a>
+                </nav>
+                <button id="mobileMenuBtn" class="md:hidden text-white">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="mobileMenu" class="hidden md:hidden py-4 border-t border-slate-700">
+                <nav class="flex flex-col gap-4">
+                    <a href="#anasayfa" class="text-gray-300 hover:text-amber-500">Ana Sayfa</a>
+                    <a href="#kasalar" class="text-gray-300 hover:text-amber-500">Çelik Kasalar</a>
+                    <a href="#dolaplar" class="text-gray-300 hover:text-amber-500">Çelik Dolaplar</a>
+                    <a href="#iletisim" class="text-gray-300 hover:text-amber-500">İletişim</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="anasayfa" class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">
+                Türkiye'nin Güvenilir<br><span class="text-amber-500">Çelik Kasa & Dolap</span> Tedarikçisi
+            </h1>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Değerli eşyalarınız için maksimum güvenlik. Sertifikalı ürünler, profesyonel hizmet.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#dolaplar" class="bg-amber-500 text-slate-900 px-8 py-3 rounded-lg font-semibold hover:bg-amber-400 transition">
+                    Ürünleri İncele
+                </a>
+                <a href="#iletisim" class="border-2 border-amber-500 text-amber-500 px-8 py-3 rounded-lg font-semibold hover:bg-amber-500 hover:text-slate-900 transition">
+                    Teklif Alın
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="bg-slate-50 p-6 rounded-xl text-center border border-slate-200">
+                    <svg class="h-12 w-12 text-amber-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                    <h3 class="font-semibold text-lg mb-2 text-slate-800">Güvenlik Sertifikalı</h3>
+                    <p class="text-gray-600 text-sm">Tüm ürünlerimiz uluslararası standartlara sahiptir</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-xl text-center border border-slate-200">
+                    <svg class="h-12 w-12 text-amber-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                    </svg>
+                    <h3 class="font-semibold text-lg mb-2 text-slate-800">Hızlı Teslimat</h3>
+                    <p class="text-gray-600 text-sm">İstanbul içi montajlı teslimat hizmeti</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-xl text-center border border-slate-200">
+                    <svg class="h-12 w-12 text-amber-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                    <h3 class="font-semibold text-lg mb-2 text-slate-800">7/24 Destek</h3>
+                    <p class="text-gray-600 text-sm">WhatsApp üzerinden kesintisiz destek</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-xl text-center border border-slate-200">
+                    <svg class="h-12 w-12 text-amber-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                    </svg>
+                    <h3 class="font-semibold text-lg mb-2 text-slate-800">Güvenilir Markalar</h3>
+                    <p class="text-gray-600 text-sm">Dünya lideri kasa markalarının bayisi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kasa Categories -->
+    <section id="kasalar" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-4 text-slate-800">Kasa Kategorileri</h2>
+            <p class="text-gray-600 text-center mb-12">İhtiyacınıza uygun kasayı bulun</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-slate-800 hover:bg-slate-700 p-6 rounded-xl text-center transition cursor-pointer">
+                    <svg class="h-10 w-10 text-amber-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <h3 class="font-semibold text-white mb-1">Ev Tipi Kasalar</h3>
+                    <p class="text-gray-400 text-sm">Ev kullanımı için ideal</p>
+                </div>
+                <div class="bg-slate-800 hover:bg-slate-700 p-6 rounded-xl text-center transition cursor-pointer">
+                    <svg class="h-10 w-10 text-amber-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                    </svg>
+                    <h3 class="font-semibold text-white mb-1">Otel Kasaları</h3>
+                    <p class="text-gray-400 text-sm">Kompakt kasalar</p>
+                </div>
+                <div class="bg-slate-800 hover:bg-slate-700 p-6 rounded-xl text-center transition cursor-pointer">
+                    <svg class="h-10 w-10 text-amber-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+                    </svg>
+                    <h3 class="font-semibold text-white mb-1">Yangına Dayanıklı</h3>
+                    <p class="text-gray-400 text-sm">Sertifikalı koruma</p>
+                </div>
+                <div class="bg-slate-800 hover:bg-slate-700 p-6 rounded-xl text-center transition cursor-pointer">
+                    <svg class="h-10 w-10 text-amber-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                    <h3 class="font-semibold text-white mb-1">Şifreli Kasalar</h3>
+                    <p class="text-gray-400 text-sm">Elektronik şifre kilidi</p>
+                </div>
+                <div class="bg-slate-800 hover:bg-slate-700 p-6 rounded-xl text-center transition cursor-pointer">
+                    <svg class="h-10 w-10 text-amber-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+                    </svg>
+                    <h3 class="font-semibold text-white mb-1">Parmak İzli</h3>
+                    <p class="text-gray-400 text-sm">Biyometrik güvenlik</p>
+                </div>
+                <div class="bg-slate-800 hover:bg-slate-700 p-6 rounded-xl text-center transition cursor-pointer">
+                    <svg class="h-10 w-10 text-amber-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                    </svg>
+                    <h3 class="font-semibold text-white mb-1">Anahtarlı Kasalar</h3>
+                    <p class="text-gray-400 text-sm">Klasik anahtar kilidi</p>
+                </div>
+                <div class="bg-slate-800 hover:bg-slate-700 p-6 rounded-xl text-center transition cursor-pointer">
+                    <svg class="h-10 w-10 text-amber-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                    </svg>
+                    <h3 class="font-semibold text-white mb-1">Çift Kombinasyonlu</h3>
+                    <p class="text-gray-400 text-sm">Anahtar + şifre güvenliği</p>
+                </div>
+                <div class="bg-slate-800 hover:bg-slate-700 p-6 rounded-xl text-center transition cursor-pointer">
+                    <svg class="h-10 w-10 text-amber-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                    <h3 class="font-semibold text-white mb-1">Alarmlı Kasalar</h3>
+                    <p class="text-gray-400 text-sm">Entegre alarm sistemi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Çelik Dolap Section -->
+    <section id="dolaplar" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-4 text-slate-800">Çelik Dolap Kategorileri</h2>
+            <p class="text-gray-600 text-center mb-8">Gökerler kalitesiyle üretilen çelik dolaplar</p>
+            
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap gap-2 justify-center mb-8">
+                <button onclick="filterProducts('all')" class="category-btn active px-4 py-2 rounded-lg font-medium bg-blue-600 text-white">Tümü</button>
+                <button onclick="filterProducts('celik-dolap')" class="category-btn px-4 py-2 rounded-lg font-medium bg-gray-100 text-gray-700 hover:bg-gray-200">Çelik Dolap</button>
+                <button onclick="filterProducts('soyunma-dolabi')" class="category-btn px-4 py-2 rounded-lg font-medium bg-gray-100 text-gray-700 hover:bg-gray-200">Soyunma Dolabı</button>
+                <button onclick="filterProducts('demir-dolap')" class="category-btn px-4 py-2 rounded-lg font-medium bg-gray-100 text-gray-700 hover:bg-gray-200">Demir Dolap</button>
+                <button onclick="filterProducts('dosya-dolabi')" class="category-btn px-4 py-2 rounded-lg font-medium bg-gray-100 text-gray-700 hover:bg-gray-200">Dosya Dolabı</button>
+                <button onclick="filterProducts('malzeme-dolabi')" class="category-btn px-4 py-2 rounded-lg font-medium bg-gray-100 text-gray-700 hover:bg-gray-200">Malzeme Dolabı</button>
+                <button onclick="filterProducts('celik-dolap-aksesuarlari')" class="category-btn px-4 py-2 rounded-lg font-medium bg-gray-100 text-gray-700 hover:bg-gray-200">Aksesuarlar</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+            
+            <div id="loadMore" class="text-center mt-8">
+                <button onclick="loadMoreProducts()" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                    Daha Fazla Göster
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-4">Size Özel Teklif Hazırlayalım</h2>
+            <p class="text-gray-300 mb-8">İhtiyacınıza uygun en iyi ürünü bulmak için uzman ekibimiz yardımcı olmaya hazır.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#iletisim" class="bg-amber-500 text-slate-900 px-8 py-3 rounded-lg font-semibold hover:bg-amber-400 transition">
+                    Teklif Formu
+                </a>
+                <a href="tel:+905445655202" class="border-2 border-amber-500 text-amber-500 px-8 py-3 rounded-lg font-semibold hover:bg-amber-500 hover:text-slate-900 transition">
+                    Hemen Arayın
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="iletisim" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-8 text-slate-800">İletişim</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-slate-50 p-8 rounded-xl border border-slate-200">
+                    <h3 class="text-xl font-semibold mb-6 text-slate-800">Bize Ulaşın</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-gray-600">Telefon</p>
+                            <a href="tel:+905445655202" class="text-lg font-medium text-amber-600">+90 544 565 52 02</a>
+                        </div>
+                        <div>
+                            <p class="text-gray-600">WhatsApp</p>
+                            <a href="https://api.whatsapp.com/send?phone=+905333171072" class="text-lg font-medium text-green-600">+90 533 317 10 72</a>
+                        </div>
+                        <div>
+                            <p class="text-gray-600">E-posta</p>
+                            <a href="mailto:info@gursancelik.com" class="text-lg font-medium text-amber-600">info@gursancelik.com</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-xl border border-slate-200">
+                    <h3 class="text-xl font-semibold mb-6 text-slate-800">Çalışma Saatleri</h3>
+                    <div class="space-y-2 text-gray-600 mb-6">
+                        <p>Pazartesi - Cuma: 09:00 - 18:00</p>
+                        <p>Cumartesi: 09:00 - 14:00</p>
+                        <p>Pazar: Kapalı</p>
+                    </div>
+                    <a href="https://api.whatsapp.com/send?phone=+905333171072&text=Merhaba, bilgi almak istiyorum." target="_blank" class="inline-flex items-center gap-2 bg-green-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition">
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        WhatsApp'tan Yazın
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="h-8 w-8 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <span class="text-xl font-bold">Gürsan Çelik</span>
+                    </div>
+                    <p class="text-gray-400">Türkiye'nin güvenilir çelik kasa ve çelik dolap tedarikçisi.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-amber-500">Ürünler</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#kasalar" class="hover:text-white transition">Çelik Kasalar</a></li>
+                        <li><a href="#dolaplar" class="hover:text-white transition">Çelik Dolaplar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-amber-500">Hızlı Linkler</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#anasayfa" class="hover:text-white transition">Ana Sayfa</a></li>
+                        <li><a href="#iletisim" class="hover:text-white transition">İletişim</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-amber-500">İletişim</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Tel: +90 544 565 52 02</li>
+                        <li>WhatsApp: +90 533 317 10 72</li>
+                        <li>Email: info@gursancelik.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Gürsan Çelik. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 id="modalTitle" class="text-2xl font-bold text-slate-800"></h3>
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <img id="modalImage" src="" alt="" class="w-full h-64 object-cover rounded-lg mb-4">
+                <p id="modalCategory" class="text-blue-600 text-sm font-medium mb-2"></p>
+                <p id="modalDescription" class="text-gray-600 mb-4"></p>
+                <p id="modalPrice" class="text-xl font-bold text-amber-600 mb-6"></p>
+                <div class="flex gap-4">
+                    <a id="modalWhatsApp" href="" target="_blank" class="flex-1 bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition text-center">
+                        WhatsApp ile Bilgi Al
+                    </a>
+                    <a href="#iletisim" onclick="closeModal()" class="flex-1 bg-amber-500 text-slate-900 py-3 rounded-lg font-semibold hover:bg-amber-400 transition text-center">
+                        Teklif İste
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Product Data
+    const categories = [
+        {id: "celik-dolap", name: "Çelik Dolap", slug: "celik-dolap"},
+        {id: "soyunma-dolabi", name: "Soyunma Dolabı", slug: "soyunma-dolabi"},
+        {id: "demir-dolap", name: "Demir Dolap", slug: "demir-dolap"},
+        {id: "dosya-dolabi", name: "Dosya Dolabı", slug: "dosya-dolabi"},
+        {id: "malzeme-dolabi", name: "Malzeme Dolabı", slug: "malzeme-dolabi"},
+        {id: "celik-dolap-aksesuarlari", name: "Çelik Dolap Aksesuarları", slug: "celik-dolap-aksesuarlari"}
+    ];
+
+    const products = [
+        {name: "Dört Kişilik Ekonomik Soyunma Dolabı", slug: "dort-kisilik-ekonomik-soyunma-dolabi", category: "celik-dolap", categoryName: "Çelik Dolap", description: "İş yerleri, spor salonları, fabrikalar için mükemmel depolama çözümü.", price: "Fiyat için iletişime geçin"},
+        {name: "2 Kapaklı Önü Banklı Soyunma Dolabı", slug: "2-kapakli-onu-bankli-soyunma-dolabi", category: "celik-dolap", categoryName: "Çelik Dolap", description: "Yüksek güvenlik ve fonksiyonellik sunan soyunma dolabı.", price: "Fiyat için iletişime geçin"},
+        {name: "12 Kapaklı Çelik Dolap", slug: "12-kapakli-celik-dolap", category: "celik-dolap", categoryName: "Çelik Dolap", description: "Ofislerde, iş yerlerinde, okullarda kullanıma uygun.", price: "Fiyat için iletişime geçin"},
+        {name: "Üzeri Eğimli 4 Kapaklı Soyunma Dolabı", slug: "uzeri-egimli-4-kapakli-soyunma-dolabi", category: "celik-dolap", categoryName: "Çelik Dolap", description: "Şıklık ve işlevsellik bir arada.", price: "Fiyat için iletişime geçin"},
+        {name: "Tekli Mavi Renk Metal Soyunma Dolabı", slug: "tekli-mavi-renk-soyunma-dolabi", category: "celik-dolap", categoryName: "Çelik Dolap", description: "Şık tasarım ve dayanıklı yapı.", price: "Fiyat için iletişime geçin"},
+        {name: "9 Kapaklı İşçi Dolabı", slug: "9-kapakli-isci-dolabi", category: "celik-dolap", categoryName: "Çelik Dolap", description: "Fabrikalar ve sanayi işletmeleri için ideal.", price: "Fiyat için iletişime geçin"},
+        {name: "Çelik Malzeme Dolabı 7 Raflı", slug: "celik-malzeme-dolabi-7-rafli", category: "celik-dolap", categoryName: "Çelik Dolap", description: "Atölyeler ve depolar için güvenli çözüm.", price: "Fiyat için iletişime geçin"},
+        {name: "Şeffaf Kapılı Dosya Dolabı", slug: "seffaf-kapili-dosya-dolabi", category: "celik-dolap", categoryName: "Çelik Dolap", description: "Belgelerinizi düzenli ve güvenli saklayın.", price: "Fiyat için iletişime geçin"},
+        
+        {name: "Standart Model Dörtlü Soyunma Dolabı", slug: "standart-dortlu-soyunma-dolabi", category: "soyunma-dolabi", categoryName: "Soyunma Dolabı", description: "Çalışanlar için güvenli eşya saklama.", price: "Fiyat için iletişime geçin"},
+        {name: "Ergonomik Soyunma Dolabı 3 Kişilik", slug: "ergonomik-soyunma-dolabi-3-kisilik", category: "soyunma-dolabi", categoryName: "Soyunma Dolabı", description: "Spor salonları ve okullarda ideal kullanım.", price: "Fiyat için iletişime geçin"},
+        {name: "İki Kapaklı Yurt Soyunma Dolabı", slug: "iki-kapakli-yurt-soyunma-dolabi", category: "soyunma-dolabi", categoryName: "Soyunma Dolabı", description: "Yurtlar için kompakt tasarım.", price: "Fiyat için iletişime geçin"},
+        {name: "Altılı Soyunma Dolabı Ayakkabı Bölmeli", slug: "altili-soyunma-dolabi-ayakkabi-bolmeli", category: "soyunma-dolabi", categoryName: "Soyunma Dolabı", description: "Ayakkabı bölmesi ile pratik kullanım.", price: "Fiyat için iletişime geçin"},
+        
+        {name: "Demir Malzeme Dolabı 198cm", slug: "demir-malzeme-dolabi-198cm", category: "demir-dolap", categoryName: "Demir Dolap", description: "Dayanıklı ve fonksiyonel depolama.", price: "Fiyat için iletişime geçin"},
+        {name: "STD 4 Gözlü Demir Soyunma Dolabı", slug: "std-4-gozlu-demir-soyunma-dolabi", category: "demir-dolap", categoryName: "Demir Dolap", description: "Sağlam ve pratik depolama çözümü.", price: "Fiyat için iletişime geçin"},
+        
+        {name: "Metal Dosya Dolabı Raflı Kilitli", slug: "metal-dosya-dolabi-rafli-kilitli", category: "dosya-dolabi", categoryName: "Dosya Dolabı", description: "Belgeleriniz güvenli ve düzenli.", price: "Fiyat için iletişime geçin"},
+        {name: "130 Raflı Ofis Dosya Dolabı", slug: "130-rafli-ofis-dosya-dolabi", category: "dosya-dolabi", categoryName: "Dosya Dolabı", description: "Büyük ölçekli ofisler için ideal.", price: "Fiyat için iletişime geçin"},
+        
+        {name: "Raflı Temizlik Malzemeleri Dolabı", slug: "rafli-temizlik-malzemeleri-dolabi", category: "malzeme-dolabi", categoryName: "Malzeme Dolabı", description: "Temizlik malzemeleri için düzenli saklama.", price: "Fiyat için iletişime geçin"},
+        {name: "Özel Yangın Afet Malzeme Dolabı", slug: "ozel-yangin-afet-malzeme-dolabi", category: "malzeme-dolabi", categoryName: "Malzeme Dolabı", description: "Acil durum ekipmanları için güvenli depolama.", price: "Fiyat için iletişime geçin"},
+        
+        {name: "50 Gözlü Cep Telefonu Emanet Dolabı", slug: "50-gozlu-cep-telefonu-emanet-dolabi", category: "celik-dolap-aksesuarlari", categoryName: "Aksesuarlar", description: "Okullar ve ofisler için ideal.", price: "Fiyat için iletişime geçin"},
+        {name: "40 Kapaklı Emanet ve Telefon Dolabı", slug: "40-kapakli-emanet-ve-telefon-dolabi", category: "celik-dolap-aksesuarlari", categoryName: "Aksesuarlar", description: "Güvenli emanet depolama.", price: "Fiyat için iletişime geçin"},
+    ];
+
+    // Image mapping for categories
+    const categoryImages = {
+        'celik-dolap': ['images/celik-dolap_1.jpg', 'images/celik-dolap_2.jpg'],
+        'soyunma-dolabi': ['images/soyunma-dolabi_1.jpg', 'images/soyunma-dolabi_2.jpg'],
+        'demir-dolap': ['images/demir-dolap_1.jpg', 'images/demir-dolap_2.jpg'],
+        'dosya-dolabi': ['images/dosya-dolabi_1.jpg', 'images/dosya-dolabi_2.jpg'],
+        'malzeme-dolabi': ['images/malzeme-dolabi_1.jpg', 'images/malzeme-dolabi_2.jpg'],
+        'celik-dolap-aksesuarlari': ['images/celik-dolap-aksesuarlari_1.jpg', 'images/celik-dolap-aksesuarlari_2.jpg']
+    };
+
+    let currentFilter = 'all';
+    let displayedCount = 8;
+
+    function getProductImage(product, index) {
+        const images = categoryImages[product.category] || categoryImages['celik-dolap'];
+        return images[index % images.length];
+    }
+
+    function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        let filtered = currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter);
+        let toShow = filtered.slice(0, displayedCount);
+        
+        grid.innerHTML = toShow.map((product, index) => `
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition cursor-pointer" onclick="openModal(${products.indexOf(product)})">
+                <div class="aspect-square bg-white relative overflow-hidden">
+                    <img src="${getProductImage(product, index)}" alt="${product.name}" class="w-full h-full object-cover hover:scale-105 transition">
+                    <span class="absolute top-2 left-2 bg-blue-600 text-white text-xs px-2 py-1 rounded">${product.categoryName}</span>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2 line-clamp-2">${product.name}</h3>
+                    <p class="text-amber-600 font-medium">${product.price}</p>
+                </div>
+            </div>
+        `).join('');
+
+        document.getElementById('loadMore').style.display = displayedCount >= filtered.length ? 'none' : 'block';
+    }
+
+    function filterProducts(category) {
+        currentFilter = category;
+        displayedCount = 8;
+        
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.classList.remove('active', 'bg-blue-600', 'text-white');
+            btn.classList.add('bg-gray-100', 'text-gray-700');
+        });
+        event.target.classList.remove('bg-gray-100', 'text-gray-700');
+        event.target.classList.add('active', 'bg-blue-600', 'text-white');
+        
+        renderProducts();
+    }
+
+    function loadMoreProducts() {
+        displayedCount += 8;
+        renderProducts();
+    }
+
+    function openModal(index) {
+        const product = products[index];
+        document.getElementById('modalTitle').textContent = product.name;
+        document.getElementById('modalImage').src = getProductImage(product, index);
+        document.getElementById('modalCategory').textContent = product.categoryName;
+        document.getElementById('modalDescription').textContent = product.description;
+        document.getElementById('modalPrice').textContent = product.price;
+        document.getElementById('modalWhatsApp').href = `https://api.whatsapp.com/send?phone=+905333171072&text=Merhaba, ${product.name} hakkında bilgi almak istiyorum.`;
+        document.getElementById('productModal').classList.remove('hidden');
+        document.getElementById('productModal').classList.add('flex');
+    }
+
+    function closeModal() {
+        document.getElementById('productModal').classList.add('hidden');
+        document.getElementById('productModal').classList.remove('flex');
+    }
+
+    // Mobile menu toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Close modal on outside click
+    document.getElementById('productModal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('productModal')) closeModal();
+    });
+
+    // Initialize
+    renderProducts();
+    </script>
+</body>
+</html>
